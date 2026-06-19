@@ -9,7 +9,8 @@ export function getStaticPaths() {
   }));
 }
 
-const { item } = Astro.props;
+const item = Astro.props.item ?? items.find((entry) => entry.slug === Astro.params.slug);
+if (!item) throw new Error(`Guide not found: ${Astro.params.slug}`);
 ---
 <!doctype html>
 <html lang="pt-BR">
